@@ -6,21 +6,19 @@
 
 #ifdef __cplusplus
 
-/*stands in for an enum class owned by an external C++ SDK*/
-namespace external_sdk
-{
-    enum class test_enum_class
-    {
-        kFirst = 3,
-        kSecond = 7
-    };
-}
-
-using TEST_ENUM_CLASS = external_sdk::test_enum_class;
-
 #define TEST_ENUM_CLASS_VALUES \
     kFirst, \
     kSecond
+
+namespace test_namespace
+{
+    enum class test_enum_class
+    {
+        TEST_ENUM_CLASS_VALUES
+    };
+}
+
+using TEST_ENUM_CLASS = test_namespace::test_enum_class;
 
 #endif /*__cplusplus*/
 

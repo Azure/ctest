@@ -19,13 +19,13 @@ CTEST_FUNCTION(CTEST_DEFINE_ENUM_CLASS_TYPE_ToString_writes_the_enumerator_name)
     TEST_ENUM_CLASS_ToString(value_as_string, sizeof(value_as_string), TEST_ENUM_CLASS::kSecond);
 
     // assert
-    CTEST_ASSERT_ARE_EQUAL(char_ptr, "kSecond", value_as_string);
+    CTEST_ASSERT_ARE_EQUAL(char_ptr, "TEST_ENUM_CLASS::kSecond", value_as_string);
 }
 
 CTEST_FUNCTION(CTEST_ASSERT_ARE_EQUAL_with_equal_enum_class_values_succeeds)
 {
     // act
-    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, TEST_ENUM_CLASS::kFirst);
+    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, test_namespace::test_enum_class::kFirst);
 }
 
 CTEST_FUNCTION(CTEST_ASSERT_ARE_EQUAL_with_different_enum_class_values_fails)
