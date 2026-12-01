@@ -68,6 +68,10 @@ MU_DEFINE_ENUM(MY_ENUM, MY_ENUM_VALUES)
 MU_DEFINE_ENUM_STRINGS(MY_ENUM, MY_ENUM_VALUES)
 CTEST_DEFINE_ENUM_TYPE(MY_ENUM, MY_ENUM_VALUES)
 
+// Define testing support for a C++ enum such as an enum class (C++ only, bare enumerator names)
+using COLOR = shapes::Color;
+CTEST_DEFINE_ENUM_CLASS_TYPE(COLOR, kRed, kGreen)
+
 // Define custom type comparison
 CTEST_COMPARE(my_type, MY_STRUCT)
 {

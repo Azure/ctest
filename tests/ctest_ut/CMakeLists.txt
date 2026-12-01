@@ -29,6 +29,7 @@ endif()
 
 set(ctest_ut_cpp_files
     assertsuccesstestscpp.cpp
+    enum_class_define_tests.cpp
     simpletestsuiteonetestcpp.cpp
 )
 

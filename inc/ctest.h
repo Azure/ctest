@@ -531,6 +531,24 @@ CTEST_DEFINE_EQUALITY_ASSERTION_FUNCTIONS_FOR_TYPE(enum_name, static)
     MU_DEFINE_ENUM_STRINGS_WITHOUT_INVALID(MU_C2(enum_name,_for_ctest), __VA_ARGS__); \
     CTEST_DEFINE_ENUM_TYPE_COMMON(enum_name, __VA_ARGS__)
 
+#ifdef __cplusplus
+// this macro expands to the needed _ToString and _Compare functions for a C++ enum (such as an enum class),
+// while using the macro utils MU_DEFINE_ENUM_CLASS_STRINGS; enum_name is an identifier (e.g. a "using" alias) and the values are the bare enumerator names
+// the strings are generated in an unnamed namespace so that several .cpp files linked together can each define the same enum_name,
+// and inside ctest_enum_class so that they do not clash with a MU_<enum_name>_ToString declared by the code under test
+#define CTEST_DEFINE_ENUM_CLASS_TYPE(enum_name, ...) \
+    namespace { namespace ctest_enum_class { MU_DEFINE_ENUM_CLASS_STRINGS(enum_name, __VA_ARGS__) } } \
+    static void MU_C2(enum_name, _ToString)(char* dest, size_t bufferSize, enum_name enumValue) \
+    { \
+        (void)snprintf(dest, bufferSize, "%s", ctest_enum_class::MU_ENUM_TO_STRING(enum_name, enumValue)); \
+    } \
+    static int MU_C2(enum_name, _Compare)(enum_name left, enum_name right) \
+    { \
+        return left != right; \
+    } \
+    CTEST_DEFINE_EQUALITY_ASSERTION_FUNCTIONS_FOR_TYPE(enum_name, [[maybe_unused]] static)
+#endif
+
 extern C_LINKAGE size_t RunTests(const TEST_FUNCTION_DATA* testListHead, const char* testSuiteName, const char* testNameFilter);
 
 /* Special return code when zero tests were executed (all filtered out or no tests exist).

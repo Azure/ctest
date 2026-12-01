@@ -555,6 +555,26 @@ MU_DEFINE_ENUM_WITHOUT_INVALID(TEST_ENUM, TEST_ENUM_VALUES)
 CTEST_DEFINE_ENUM_TYPE(TEST_ENUM, TEST_ENUM_VALUES)
 ```
 
+### CTEST_DEFINE_ENUM_CLASS_TYPE
+
+`CTEST_DEFINE_ENUM_CLASS_TYPE` (C++ only) generates the needed `_ToString` and `_Compare` functions for a C++ enum, such as an `enum class`. It uses the macro utils feature `MU_DEFINE_ENUM_CLASS_STRINGS`, so the first argument is a single identifier naming the enum type (declare an alias first for a type inside a namespace or a class) and the values are the bare enumerator names. Assertion failures print `enum_name::` followed by the enumerator name (for example `COLOR::kGreen`), or `"UNKNOWN"` for values that are not listed.
+
+Register the enum in each .cpp file that asserts on it; the generated functions are local to that file.
+
+Example:
+
+```cpp
+using COLOR = shapes::Color; /*enum class Color { kRed, kGreen };*/
+
+#define COLOR_VALUES \
+    kRed, \
+    kGreen
+
+CTEST_DEFINE_ENUM_CLASS_TYPE(COLOR, COLOR_VALUES)
+
+CTEST_ASSERT_ARE_EQUAL(COLOR, COLOR::kGreen, color);
+```
+
 ## Macro hooks for metadata generation
 
 In order to allow generating test functions and fixtures metadata that can be used by other tools, `CTest` provides the following macros:
