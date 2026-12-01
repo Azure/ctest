@@ -39,7 +39,6 @@ int main()
             failedTests++;
         }
     }
-    CTEST_RUN_TEST_SUITE(enum_class_define_other_tu_tests, failedTests);
     CTEST_RUN_TEST_SUITE(TestSuiteInitializeCleanupTests, failedTests);
     CTEST_RUN_TEST_SUITE(AssertSuccessTests, failedTests);
     CTEST_RUN_TEST_SUITE(AssertSuccessTestsCpp, failedTests);

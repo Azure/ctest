@@ -3,7 +3,19 @@
 
 #include "ctest.h"
 
-#include "enum_class_define_tests.h"
+#define TEST_ENUM_CLASS_VALUES \
+    TEST_ENUM_CLASS_VALUE_A, \
+    TEST_ENUM_CLASS_VALUE_B
+
+namespace test_namespace
+{
+    enum class test_enum_class
+    {
+        TEST_ENUM_CLASS_VALUES
+    };
+}
+
+using TEST_ENUM_CLASS = test_namespace::test_enum_class;
 
 CTEST_DEFINE_ENUM_CLASS_TYPE(TEST_ENUM_CLASS, TEST_ENUM_CLASS_VALUES)
 
@@ -12,26 +24,21 @@ CTEST_BEGIN_TEST_SUITE(enum_class_define_tests)
 
 CTEST_FUNCTION(CTEST_DEFINE_ENUM_CLASS_TYPE_ToString_writes_the_enumerator_name)
 {
-    // arrange
-    char value_as_string[32];
+    char value_as_string[64];
 
-    // act
-    TEST_ENUM_CLASS_ToString(value_as_string, sizeof(value_as_string), TEST_ENUM_CLASS::kSecond);
+    TEST_ENUM_CLASS_ToString(value_as_string, sizeof(value_as_string), TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_B);
 
-    // assert
-    CTEST_ASSERT_ARE_EQUAL(char_ptr, "TEST_ENUM_CLASS::kSecond", value_as_string);
+    CTEST_ASSERT_ARE_EQUAL(char_ptr, "TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_B", value_as_string);
 }
 
 CTEST_FUNCTION(CTEST_ASSERT_ARE_EQUAL_with_equal_enum_class_values_succeeds)
 {
-    // act
-    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, test_namespace::test_enum_class::kFirst);
+    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, test_namespace::test_enum_class::TEST_ENUM_CLASS_VALUE_A);
 }
 
 CTEST_FUNCTION(CTEST_ASSERT_ARE_EQUAL_with_different_enum_class_values_fails)
 {
-    // act
-    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::kFirst, TEST_ENUM_CLASS::kSecond);
+    CTEST_ASSERT_ARE_EQUAL(TEST_ENUM_CLASS, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_A, TEST_ENUM_CLASS::TEST_ENUM_CLASS_VALUE_B);
 }
 
 CTEST_END_TEST_SUITE(enum_class_define_tests)
